@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victor Sanabria — Backend Software Engineer | AI Agent Developer</title>
+<meta name="description" content="Backend engineer con 4+ años de experiencia en Python, APIs REST y agentes de IA de voz en tiempo real.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EAEDEF;
+    --panel:#F6F8F9;
+    --ink:#14202B;
+    --ink-soft:#4C5B68;
+    --line:#C7D0D7;
+    --signal:#1B6E8C;
+    --live:#C2621C;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+    --display:'Space Grotesk',system-ui,sans-serif;
+    --body:'IBM Plex Sans',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:var(--body);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:0 24px}
+  a{color:var(--signal)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--live);outline-offset:3px}
+
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ink-soft);
+  }
+
+  /* ---------- hero ---------- */
+  header{padding:72px 0 40px}
+  header h1{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-.02em;
+    margin:14px 0 10px;
+  }
+  header .role{
+    font-family:var(--display);font-weight:500;
+    font-size:clamp(16px,2.4vw,21px);color:var(--signal);margin-bottom:18px;
+  }
+  header p.lede{max-width:60ch;color:var(--ink-soft)}
+  .contact{
+    display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:24px;
+    font-family:var(--mono);font-size:13px;
+  }
+  .contact a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+  .contact a:hover{border-color:var(--signal)}
+
+  /* ---------- signature: signal chain ---------- */
+  .chain{
+    margin:44px 0 8px;padding:22px 20px;background:var(--panel);
+    border:1px solid var(--line);border-radius:2px;overflow-x:auto;
+  }
+  .chain-label{display:flex;justify-content:space-between;gap:16px;margin-bottom:16px}
+  .chain-label span:last-child{font-family:var(--mono);font-size:11px;color:var(--live)}
+  .stages{display:flex;align-items:stretch;min-width:660px}
+  .stage{flex:1;position:relative;padding-right:18px}
+  .stage:last-child{padding-right:0}
+  .stage .n{font-family:var(--mono);font-size:10px;color:var(--ink-soft)}
+  .stage .t{font-family:var(--display);font-weight:500;font-size:15px;margin:3px 0 2px}
+  .stage .s{font-family:var(--mono);font-size:11px;color:var(--ink-soft)}
+  .bar{height:3px;background:var(--line);margin-bottom:12px;position:relative;overflow:hidden}
+  .bar::after{
+    content:"";position:absolute;inset:0;width:34%;background:var(--live);
+    animation:travel 5.4s linear infinite;
+  }
+  .stage:nth-child(2) .bar::after{animation-delay:.35s}
+  .stage:nth-child(3) .bar::after{animation-delay:.7s}
+  .stage:nth-child(4) .bar::after{animation-delay:1.05s}
+  .stage:nth-child(5) .bar::after{animation-delay:1.4s}
+  @keyframes travel{
+    0%{transform:translateX(-110%)}
+    55%{transform:translateX(320%)}
+    100%{transform:translateX(320%)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bar::after{animation:none;transform:none;width:100%;opacity:.35}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0;border-top:1px solid var(--line)}
+  h2{
+    font-family:var(--display);font-weight:700;font-size:24px;
+    letter-spacing:-.01em;margin:10px 0 26px;
+  }
+
+  .case{padding:26px 0;border-top:1px dashed var(--line)}
+  .case:first-of-type{border-top:none;padding-top:6px}
+  .case h3{font-family:var(--display);font-weight:500;font-size:19px;margin-bottom:4px}
+  .case .meta{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-bottom:12px}
+  .case p{max-width:68ch;margin-bottom:12px}
+  .case ul{max-width:68ch;margin:0 0 14px 18px}
+  .case li{margin-bottom:5px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{
+    font-family:var(--mono);font-size:11px;color:var(--ink-soft);
+    border:1px solid var(--line);padding:3px 8px;border-radius:2px;background:var(--panel);
+  }
+
+  .stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+  .stack h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--live);margin-bottom:7px}
+  .stack p{font-size:14.5px;color:var(--ink-soft)}
+
+  .note{
+    font-size:14px;color:var(--ink-soft);max-width:66ch;
+    border-left:2px solid var(--line);padding-left:14px;
+  }
+
+  footer{padding:44px 0 64px;border-top:1px solid var(--line);font-family:var(--mono);font-size:13px}
+  footer a{text-decoration:none;border-bottom:1px solid var(--line)}
+
+  @media (max-width:600px){
+    header{padding:48px 0 30px}
+    section{padding:40px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Resistencia, Argentina — Disponible para trabajo remoto</div>
+    <h1>Victor Sanabria</h1>
+    <div class="role">Backend Software Engineer · AI Agent Developer</div>
+    <p class="lede">
+      Cuatro años construyendo backends en Python y Node.js: APIs REST, integraciones entre
+      sistemas y servicios en AWS. El último año lo dediqué a agentes de IA y voz en tiempo real.
+    </p>
+    <div class="contact">
+      <a href="mailto:viktor10511051@gmail.com">viktor10511051@gmail.com</a>
+      <a href="https://www.linkedin.com/in/sanabriavictor">LinkedIn</a>
+      <a href="https://github.com/Vungyr">GitHub</a>
+      <span>+54 3624638315</span>
+    </div>
+
+    <div class="chain">
+      <div class="chain-label">
+        <span class="eyebrow">Pipeline de voz en tiempo real</span>
+        <span>latencia conversacional</span>
+      </div>
+      <div class="stages">
+        <div class="stage">
+          <div class="bar"></div>
+          <div class="n">01</div>
+          <div class="t">Captura</div>
+          <div class="s">WebRTC</div>
+        </div>
+        <div class="stage">
+          <div class="bar"></div>
+          <div class="n">02</div>
+          <div class="t">Transcripción</div>
+          <div class="s">Deepgram · STT</div>
+        </div>
+        <div class="stage">
+          <div class="bar"></div>
+          <div class="n">03</div>
+          <div class="t">Razonamiento</div>
+          <div class="s">OpenAI LLM</div>
+        </div>
+        <div class="stage">
+          <div class="bar"></div>
+          <div class="n">04</div>
+          <div class="t">Síntesis</div>
+          <div class="s">ElevenLabs · TTS</div>
+        </div>
+        <div class="stage">
+          <div class="bar"></div>
+          <div class="n">05</div>
+          <div class="t">Turnos</div>
+          <div class="s">Pipecat</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="eyebrow">Trabajo</div>
+    <h2>Tres proyectos que explican lo que hago</h2>
+
+    <div class="case">
+      <h3>Asistente de entrevistas por voz</h3>
+      <div class="meta">Anyone AI · 2025–2026 · Python, Pipecat</div>
+      <p>
+        Un asistente que conduce una entrevista hablada: escucha, repregunta según el contexto
+        y evalúa las respuestas. Armé el pipeline completo, de la captura de audio a la voz de vuelta.
+      </p>
+      <ul>
+        <li>Transcripción en vivo con Deepgram y síntesis de voz con ElevenLabs.</li>
+        <li>Orquestación de turnos de conversación con Pipecat y transporte de audio por WebRTC.</li>
+        <li>Generación dinámica de preguntas y evaluación de respuestas con un LLM-judge.</li>
+        <li>Métricas de desempeño en un dashboard interactivo.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Pipecat</span><span class="tag">Deepgram</span><span class="tag">ElevenLabs</span>
+        <span class="tag">WebRTC</span><span class="tag">OpenAI</span><span class="tag">FastAPI</span>
+      </div>
+    </div>
+
+    <div class="case">
+      <h3>Asistente de compras con agentes</h3>
+      <div class="meta">Anyone AI · 2025 · LangGraph, RAG</div>
+      <p>
+        Un agente conversacional para e-commerce que busca en el catálogo, recomienda y gestiona
+        el carrito. La parte difícil no fue que respondiera: fue que supiera cuándo dejar de intentar
+        y pasarle la conversación a una persona.
+      </p>
+      <ul>
+        <li>Orquestación del agente con LangGraph y modelos de OpenAI.</li>
+        <li>Búsqueda semántica sobre el catálogo con embeddings de Hugging Face y ChromaDB.</li>
+        <li>Pipelines de RAG con LangChain, incluyendo estrategias de retrieval y manejo de resultados pobres.</li>
+        <li>Escalamiento automático a soporte humano con contexto de la conversación.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">ChromaDB</span>
+        <span class="tag">Hugging Face</span><span class="tag">RAG</span><span class="tag">Python</span>
+      </div>
+    </div>
+
+    <div class="case">
+      <h3>Migración de un sistema de reservas</h3>
+      <div class="meta">Freelance · 2026–actualidad · Empresa de rent a car</div>
+      <p>
+        Modernización de un backend legacy de alquiler de vehículos, con la operación corriendo
+        por encima: cada cambio tiene que convivir con reglas de negocio que ya existen.
+      </p>
+      <ul>
+        <li>División progresiva del dominio en servicios independientes: reservas, flota, facturación y notificaciones.</li>
+        <li>Core de reservas correcto bajo concurrencia: operaciones idempotentes, locking con Redis y aislamiento transaccional en PostgreSQL.</li>
+        <li>APIs REST versionadas con autenticación por token, paginación, rate limiting y exportaciones asíncronas por job y polling.</li>
+        <li>Módulo contable de partida doble para alquileres, pagos y liquidaciones.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">FastAPI</span><span class="tag">NestJS</span><span class="tag">PostgreSQL</span>
+        <span class="tag">Redis</span><span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">TDD</span>
+      </div>
+    </div>
+
+    <div class="case">
+      <h3>Integraciones de e-commerce a escala</h3>
+      <div class="meta">Envíame · 2022–2025 · APIs y logística</div>
+      <p>
+        APIs para sincronizar órdenes, productos y clientes entre una plataforma logística y los
+        marketplaces donde venden los comercios.
+      </p>
+      <ul>
+        <li>Integración con Shopify, Mercado Libre, VTEX, Tiendanube y Wix: más de 50 comercios incorporados.</li>
+        <li>Tracking automatizado de envíos y capas de caching con Redis y MySQL.</li>
+        <li>Servicios desplegados en Google Cloud y AWS sosteniendo 99.9% de uptime.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">Node.js</span><span class="tag">PHP</span>
+        <span class="tag">Redis</span><span class="tag">MySQL</span><span class="tag">GCP</span>
+      </div>
+    </div>
+
+    <p class="note">
+      El código de estos proyectos es privado: pertenece a las empresas para las que trabajé.
+      Puedo recorrer la arquitectura y las decisiones técnicas de cualquiera de ellos en una conversación.
+    </p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Herramientas</div>
+    <h2>Con qué trabajo</h2>
+    <div class="stack">
+      <div>
+        <h4>Backend</h4>
+        <p>Python (FastAPI, Flask, Django), Node.js (NestJS, Express), PHP (Laravel), APIs REST, DDD, TDD.</p>
+      </div>
+      <div>
+        <h4>IA y voz</h4>
+        <p>Pipecat, Deepgram, ElevenLabs, WebRTC, LangChain, LangGraph, OpenAI, RAG, ChromaDB, Hugging Face.</p>
+      </div>
+      <div>
+        <h4>Datos</h4>
+        <p>PostgreSQL, MySQL, MongoDB, Redis, Firestore, pipelines ETL/ELT.</p>
+      </div>
+      <div>
+        <h4>Infraestructura</h4>
+        <p>Docker, AWS (Lambda, API Gateway, S3, EC2, RDS), Google Cloud, CI/CD, Git.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Victor Sanabria ·
+    <a href="mailto:viktor10511051@gmail.com">viktor10511051@gmail.com</a> ·
+    <a href="https://www.linkedin.com/in/sanabriavictor">LinkedIn</a>
+  </footer>
+
+</div>
+</body>
+</html>

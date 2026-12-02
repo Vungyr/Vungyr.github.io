@@ -59,7 +59,7 @@
       <ul>
         <li><a href="#about"      data-nav><i>01</i>Sobre mí</a></li>
         <li><a href="#projects"   data-nav><i>02</i>Proyectos de IA</a></li>
-        <li><a href="#systems"    data-nav><i>03</i>Sistemas</a></li>
+        <li><a href="#systems"    data-nav><i>03</i>Cómo funcionan</a></li>
         <li><a href="#experience" data-nav><i>04</i>Experiencia</a></li>
         <li><a href="#stack"      data-nav><i>05</i>Stack</a></li>
         <li><a href="#contact"    data-nav><i>06</i>Contacto</a></li>
@@ -100,7 +100,7 @@
       </p>
 
       <ul class="facts">
-        <li><b>Agentes</b><span>LangGraph, tool calling, LangSmith</span></li>
+        <li><b>Agentes</b><span>LangGraph, tool calling, MCP</span></li>
         <li><b>Voz</b><span>Pipecat, Deepgram, ElevenLabs, WebRTC</span></li>
         <li><b>RAG</b><span>LangChain, ChromaDB, embeddings</span></li>
         <li><b>Backend</b><span>Python, Node.js, PHP, AWS</span></li>
@@ -116,31 +116,35 @@
     <section id="projects" class="section">
       <h2 class="section-title"><i>02</i>Proyectos de IA</h2>
       <p class="section-lede">
-        Agentes, voz y RAG. El código de estos proyectos no es público, pero puedo contar la
-        arquitectura y las decisiones técnicas de cada uno.
+        Agentes, voz, RAG y servidores MCP. Los proyectos con código público tienen enlace al
+        repositorio. De los demás puedo explicar la arquitectura y las decisiones técnicas.
       </p>
-
-      <div class="filters" role="group" aria-label="Filtrar proyectos por tipo">
-        <button type="button" class="chip is-active" data-filter="all">Todos</button>
-        <button type="button" class="chip" data-filter="agentes">Agentes</button>
-        <button type="button" class="chip" data-filter="voz">Voz</button>
-      </div>
 
       <div class="grid" id="project-grid">
 
-        <article class="card" data-cat="agentes">
-          <h3><a href="#systems">Agente de atención al cliente por WhatsApp</a></h3>
-          <p>Atiende a los clientes de una empresa de alquiler de autos y les responde con datos reales,
-             como el estado de su alquiler, llamando con tool calling al backend de reservas. El estado
-             de cada conversación vive en Redis y todo queda trazado en LangSmith.</p>
-          <ul class="tags"><li>LangGraph</li><li>OpenAI</li><li>Tool calling</li><li>Redis</li><li>LangSmith</li><li>WhatsApp Business API</li></ul>
-          <p class="card-status">Laboral · código privado · ver arquitectura</p>
+        <article class="card">
+          <h3><a href="https://github.com/Vungyr/bcra-mcp" target="_blank" rel="noopener">Servidor MCP de datos del BCRA</a></h3>
+          <p>Permite que Claude, o cualquier cliente MCP, consulte los datos oficiales del Banco Central,
+             como dólar, inflación, reservas y tasas. Busca entre más de 4000 series y calcula las
+             variaciones con el método que corresponde a cada tipo de serie.</p>
+          <ul class="tags"><li>MCP</li><li>Python</li><li>httpx</li><li>pytest</li><li>GitHub Actions</li></ul>
+          <p class="card-status is-public">Código abierto · GitHub</p>
           <span class="card-year">2026</span>
         </article>
 
-        <article class="card" data-cat="voz">
+        <article class="card">
+          <h3><a href="#sys-whatsapp">Agente de atención al cliente por WhatsApp</a></h3>
+          <p>Atiende a los clientes de una empresa de alquiler de autos y les responde con datos reales,
+             como el estado de su alquiler, llamando con tool calling al backend de reservas. Si el caso
+             lo requiere, deriva la conversación a una persona del equipo.</p>
+          <ul class="tags"><li>LangGraph</li><li>OpenAI</li><li>Tool calling</li><li>Redis</li><li>LangSmith</li><li>WhatsApp Business API</li></ul>
+          <p class="card-status">Laboral · código privado · ver cómo funciona</p>
+          <span class="card-year">2026</span>
+        </article>
+
+        <article class="card">
           <h3>Entrevistador por voz en tiempo real</h3>
-          <p>Conduce una entrevista hablada de punta a punta. Transcribe en vivo, genera repreguntas
+          <p>Conduce una entrevista hablada de principio a fin. Transcribe en vivo, genera repreguntas
              según lo que dice el candidato y un LLM-judge separado puntúa cada respuesta con una
              rúbrica, con los resultados en un dashboard.</p>
           <ul class="tags"><li>Pipecat</li><li>Deepgram</li><li>ElevenLabs</li><li>WebRTC</li><li>OpenAI</li><li>FastAPI</li></ul>
@@ -148,10 +152,10 @@
           <span class="card-year">2025</span>
         </article>
 
-        <article class="card" data-cat="agentes">
+        <article class="card">
           <h3>Asistente de compras con agentes</h3>
           <p>Agente conversacional para e-commerce que busca en el catálogo con búsqueda semántica,
-             recomienda productos y maneja el carrito. Sabe cuándo dejar de intentar y deriva la
+             recomienda productos y maneja el carrito. Cuando no puede resolver un caso, deriva la
              conversación a una persona con el contexto resumido.</p>
           <ul class="tags"><li>LangGraph</li><li>LangChain</li><li>RAG</li><li>ChromaDB</li><li>Hugging Face</li></ul>
           <p class="card-status">Programa de Anyone AI · código no publicado</p>
@@ -159,40 +163,49 @@
         </article>
 
       </div>
-
-      <p class="grid-empty" id="grid-empty" hidden>Todavía no hay proyectos acá.</p>
     </section>
 
-    <!-- SISTEMAS -->
+    <!-- CÓMO FUNCIONAN -->
     <section id="systems" class="section">
-      <h2 class="section-title"><i>03</i>Sistemas</h2>
+      <h2 class="section-title"><i>03</i>Cómo funcionan</h2>
       <p class="section-lede">
-        Trabajos donde el código es privado. En lugar del repositorio, acá está cómo funciona el sistema por dentro.
+        Recorrido animado de cada sistema, con un carril por cada parte que interviene. En los
+        trabajos con código privado, el diagrama ocupa el lugar del repositorio.
       </p>
 
-      <article class="system">
+      <article class="system" id="sys-bcra">
+        <header class="system-head">
+          <h3>Servidor MCP de datos del BCRA</h3>
+          <p class="system-meta">Proyecto personal · 2026 · <a href="https://github.com/Vungyr/bcra-mcp" target="_blank" rel="noopener">código en GitHub</a></p>
+        </header>
+        <figure class="diagram">
+          <img class="diagram-dark" src="diagrams/bcra-mcp-dark.svg" width="960" height="560" loading="lazy"
+               alt="Recorrido de una consulta. El usuario pregunta, Claude elige la tool, Claude Code la llama por MCP, bcra-mcp consulta la API del BCRA, calcula la variación y Claude responde.">
+          <img class="diagram-light" src="diagrams/bcra-mcp-light.svg" width="960" height="560" loading="lazy" alt="">
+        </figure>
+        <p class="system-note">
+          El modelo elige la tool y sus parámetros, y Claude Code hace la llamada al servidor por MCP.
+          El servidor revisa su caché, consulta la API del BCRA si hace falta y calcula la variación.
+          El resultado vuelve por MCP con la fuente y el modelo redacta la respuesta.
+        </p>
+        <ul class="tags"><li>MCP</li><li>Python</li><li>httpx</li><li>pytest</li><li>GitHub Actions</li></ul>
+      </article>
+
+      <article class="system" id="sys-whatsapp">
         <header class="system-head">
           <h3>Agente de atención al cliente por WhatsApp</h3>
-          <p class="system-meta">Empresa de alquiler de autos · 2026 · diagrama hecho con Archify</p>
+          <p class="system-meta">Empresa de alquiler de autos · 2026 · código privado</p>
         </header>
-
-        <div class="diagram-frame">
-          <iframe id="diagram-wa" data-src="diagrams/agente-whatsapp.html" title="Diagrama interactivo del agente de atención al cliente por WhatsApp" loading="lazy"></iframe>
-        </div>
-        <p class="diagram-hint">
-          Diagrama interactivo. Tocá un bloque para ver qué hace, o usá Ruta y Lente para seguir el recorrido.
-          <a href="diagrams/agente-whatsapp.html" target="_blank" rel="noopener">Abrir en pantalla completa</a>
+        <figure class="diagram">
+          <img class="diagram-dark" src="diagrams/agente-whatsapp-dark.svg" width="960" height="560" loading="lazy"
+               alt="Recorrido de un mensaje. El cliente escribe por WhatsApp, el agente lee el historial en Redis, decide, consulta la API de reservas con tool calling o deriva a una persona del equipo, y responde por WhatsApp.">
+          <img class="diagram-light" src="diagrams/agente-whatsapp-light.svg" width="960" height="560" loading="lazy" alt="">
+        </figure>
+        <p class="system-note">
+          El agente recupera de Redis el historial de la conversación y decide si responde directo,
+          consulta el backend de reservas con tool calling o deriva el caso a una persona del equipo.
+          Cada ejecución queda registrada en LangSmith.
         </p>
-
-        <ol class="steps">
-          <li>El cliente escribe por WhatsApp y el mensaje llega al servicio a través de la WhatsApp Business API.</li>
-          <li>El agente de LangGraph recupera de Redis el historial de esa conversación.</li>
-          <li>El modelo de OpenAI decide si puede responder directo, si necesita datos del sistema o si hay que derivar a una persona. Cada ejecución queda trazada en LangSmith.</li>
-          <li>Cuando necesita datos, llama con tool calling a una herramienta que consulta el backend de reservas, por ejemplo el estado actual del alquiler.</li>
-          <li>Con esos datos, o directo si no hacían falta, el modelo arma la respuesta y vuelve al cliente por WhatsApp.</li>
-          <li>Si el caso necesita a una persona, el agente deriva la conversación a alguien del equipo, que sigue atendiendo por el mismo WhatsApp.</li>
-        </ol>
-
         <ul class="tags"><li>LangGraph</li><li>OpenAI</li><li>Tool calling</li><li>Redis</li><li>LangSmith</li><li>WhatsApp Business API</li></ul>
       </article>
     </section>
@@ -273,7 +286,7 @@
           <h3>IA</h3>
           <ul>
             <li>LangGraph · LangChain · LangSmith</li>
-            <li>OpenAI · tool calling · RAG</li>
+            <li>OpenAI · Claude · tool calling · MCP · RAG</li>
             <li>ChromaDB · Hugging Face</li>
             <li>Pipecat · Deepgram · ElevenLabs · WebRTC</li>
           </ul>
@@ -303,8 +316,8 @@
     <section id="contact" class="section">
       <h2 class="section-title"><i>06</i>Contacto</h2>
       <p class="section-lede">
-        Busco un puesto remoto como AI Engineer o backend. Si tenés un proyecto con agentes, voz o
-        integraciones, escribime.
+        Busco un puesto remoto como AI Engineer o backend. Si tienes un proyecto con agentes, voz o
+        integraciones, escríbeme.
       </p>
 
       <ul class="contact">

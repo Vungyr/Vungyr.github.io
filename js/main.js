@@ -19,12 +19,6 @@
     if (themeLabel) themeLabel.textContent = theme === 'dark' ? 'Oscuro' : 'Claro';
     if (themeBtn) themeBtn.setAttribute('aria-pressed', String(theme === 'light'));
 
-    // Los diagramas de Archify van en iframes y siguen el tema de la página.
-    Array.prototype.forEach.call(document.querySelectorAll('iframe[data-src]'), function (f) {
-      var url = f.dataset.src + '?theme=' + theme;
-      if (f.getAttribute('src') !== url) f.setAttribute('src', url);
-    });
-
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#0d0e12' : '#f5f3ee');
   }
@@ -128,30 +122,5 @@
     addEventListener('scroll', requestSpy, { passive: true });
     addEventListener('resize', requestSpy);
     syncSpy();
-  }
-
-  /* ---------- project filters ---------- */
-
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
-  var cards = Array.prototype.slice.call(document.querySelectorAll('#project-grid .card'));
-  var empty = document.getElementById('grid-empty');
-
-  if (chips.length && cards.length) {
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        var want = chip.dataset.filter;
-        var shown = 0;
-
-        chips.forEach(function (c) { c.classList.toggle('is-active', c === chip); });
-
-        cards.forEach(function (card) {
-          var match = want === 'all' || card.dataset.cat === want;
-          card.hidden = !match;
-          if (match) shown++;
-        });
-
-        if (empty) empty.hidden = shown > 0;
-      });
-    });
   }
 })();

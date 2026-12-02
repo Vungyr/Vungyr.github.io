@@ -718,17 +718,18 @@ html[data-theme="light"] {
 /* Espacio al final para que las ultimas secciones (Stack) puedan llegar arriba al navegar */
 #contact { min-height: 70vh; }
 
-/* ---------- diagrama interactivo (Archify) ---------- */
-.diagram-frame {
+/* ---------- diagramas animados (Archify) ---------- */
+#systems .system + .system { margin-top: 1.5rem; }
+.diagram {
+  margin: 0;
   border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
-  background: var(--bg);
 }
-.diagram-frame iframe {
-  display: block; width: 100%; border: 0;
-  height: clamp(460px, 56vw, 760px);
-}
-.diagram-hint { margin: -.4rem 0 0; font-size: .8rem; color: var(--fg-faint); }
-.diagram-hint a { margin-left: .35rem; white-space: nowrap; }
-@media (max-width: 760px) { .diagram-frame iframe { height: 560px; } }
+.diagram img { display: block; width: 100%; height: auto; }
+.diagram-light { display: none !important; }
+html[data-theme="light"] .diagram-light { display: block !important; }
+html[data-theme="light"] .diagram-dark { display: none !important; }
+.system-note { margin: 0; font-size: .875rem; color: var(--fg-dim); }
+.system-meta a { white-space: nowrap; }
+.card-status.is-public { color: var(--accent) !important; }

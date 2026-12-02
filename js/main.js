@@ -132,7 +132,7 @@
     var panel = document.getElementById(btn.getAttribute('aria-controls'));
     if (!panel) return;
     btn.setAttribute('aria-expanded', String(open));
-    btn.textContent = open ? 'Ocultar' : 'Ver cómo funciona';
+    btn.textContent = open ? 'Ocultar diagrama' : 'Ver cómo funciona';
     btn.closest('.card').classList.toggle('is-open', open);
     panel.hidden = !open;
   }

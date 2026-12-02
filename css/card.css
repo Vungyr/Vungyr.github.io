@@ -1,0 +1,69 @@
+/* Hallmark · component: card (proyecto con detalle desplegable) · genre: modern-minimal · theme: project tokens (guilyx/v2) · surface: absolute · states: 8 · contrast: pass · v2.0.0 */
+/* critique: el botón era texto suelto con una flecha pegada y sin estados; ahora es un control con forma propia, la acción como etiqueta y el estado abierto visible en la tarjeta */
+/* Hallmark · waive 7b · --bg-card es el token de superficie que ya usan todas las tarjetas del sitio · la tarjeta del proyecto debe coincidir con las demas tarjetas y paneles del portafolio en modo claro */
+
+/* ---------- tarjeta con detalle ---------- */
+#project-grid { grid-auto-flow: row dense; }
+.card.has-detail { cursor: pointer; }
+.card.is-open { border-color: var(--accent); }
+
+.card-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .75rem 1rem;
+  margin-top: auto; padding-top: .35rem;
+}
+.card .card-status { margin: 0; font: 500 .8rem/1.4 var(--sans) !important; color: var(--fg-faint) !important; letter-spacing: 0; }
+
+/* ---------- botón: ver cómo funciona ---------- */
+.card-toggle {
+  position: relative;
+  display: inline-flex; align-items: center;
+  min-height: 2.75rem; padding: 0 1.15rem;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--fg);
+  font: 500 .84rem/1 var(--sans);
+  cursor: pointer;
+  transition: background-color .22s var(--ease), border-color .22s var(--ease), color .22s var(--ease), transform .12s var(--ease);
+}
+.card-toggle:hover, .card-toggle.is-hover,
+.card.has-detail:hover .card-toggle { border-color: var(--accent); color: var(--accent); }
+.card-toggle:focus-visible, .card-toggle.is-focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card-toggle:active, .card-toggle.is-active { transform: translateY(1px); }
+.card-toggle[aria-expanded="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.card-toggle:disabled, .card-toggle[aria-disabled="true"] { opacity: .55; cursor: not-allowed; transform: none; }
+.card-toggle[aria-busy="true"] { cursor: progress; }
+
+/* ---------- enlace al código ---------- */
+.card-link {
+  position: relative; z-index: 1;
+  font: 500 .8rem/1.4 var(--sans); color: var(--fg-dim);
+  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px;
+  transition: color .22s var(--ease), text-decoration-color .22s var(--ease);
+}
+.card-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.card-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+/* ---------- panel desplegado ---------- */
+.card-detail {
+  grid-column: 1 / -1;
+  background: var(--bg-card);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex; flex-direction: column; gap: .9rem;
+}
+.card-detail[hidden] { display: none; }
+.card-detail:not([hidden]) { animation: detail-in .42s var(--ease); }
+@keyframes detail-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+.diagram { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.diagram img { display: block; width: 100%; height: auto; }
+.diagram-light { display: none !important; }
+html[data-theme="light"] .diagram-light { display: block !important; }
+html[data-theme="light"] .diagram-dark { display: none !important; }
+.detail-note { margin: 0; font-size: .875rem; color: var(--fg-dim); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-toggle, .card-link { transition: none; }
+  .card-detail:not([hidden]) { animation: none; }
+}

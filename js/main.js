@@ -123,4 +123,41 @@
     addEventListener('resize', requestSpy);
     syncSpy();
   }
+
+  /* ---------- detalle desplegable de proyectos ---------- */
+
+  var toggles = Array.prototype.slice.call(document.querySelectorAll('.card-toggle'));
+
+  function setOpen(btn, open) {
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!panel) return;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Ocultar' : 'Ver cómo funciona';
+    btn.closest('.card').classList.toggle('is-open', open);
+    panel.hidden = !open;
+  }
+
+  toggles.forEach(function (btn) {
+    var card = btn.closest('.card');
+
+    function toggle() {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      toggles.forEach(function (other) { if (other !== btn) setOpen(other, false); });
+      setOpen(btn, open);
+      if (open) {
+        var panel = document.getElementById(btn.getAttribute('aria-controls'));
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        setTimeout(function () {
+          panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+        }, 60);
+      }
+    }
+
+    btn.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
+    // Toda la tarjeta abre el detalle, salvo los enlaces que tiene adentro.
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;
+      toggle();
+    });
+  });
 })();

@@ -59,10 +59,9 @@
       <ul>
         <li><a href="#about"      data-nav><i>01</i>Sobre mí</a></li>
         <li><a href="#projects"   data-nav><i>02</i>Proyectos de IA</a></li>
-        <li><a href="#systems"    data-nav><i>03</i>Cómo funcionan</a></li>
-        <li><a href="#experience" data-nav><i>04</i>Experiencia</a></li>
-        <li><a href="#stack"      data-nav><i>05</i>Stack</a></li>
-        <li><a href="#contact"    data-nav><i>06</i>Contacto</a></li>
+        <li><a href="#experience" data-nav><i>03</i>Experiencia</a></li>
+        <li><a href="#stack"      data-nav><i>04</i>Stack</a></li>
+        <li><a href="#contact"    data-nav><i>05</i>Contacto</a></li>
       </ul>
 
       <div class="sidebar-foot">
@@ -117,30 +116,60 @@
       <h2 class="section-title"><i>02</i>Proyectos de IA</h2>
       <p class="section-lede">
         Agentes, voz, RAG y servidores MCP. Los proyectos con código público tienen enlace al
-        repositorio. De los demás puedo explicar la arquitectura y las decisiones técnicas.
+        repositorio, y en los que tienen diagrama se puede ver cómo funcionan por dentro.
       </p>
 
       <div class="grid" id="project-grid">
 
-        <article class="card">
-          <h3><a href="https://github.com/Vungyr/bcra-mcp" target="_blank" rel="noopener">Servidor MCP de datos del BCRA</a></h3>
+        <article class="card has-detail">
+          <h3>Servidor MCP de datos del BCRA</h3>
           <p>Permite que Claude, o cualquier cliente MCP, consulte los datos oficiales del Banco Central,
              como dólar, inflación, reservas y tasas. Busca entre más de 4000 series y calcula las
              variaciones con el método que corresponde a cada tipo de serie.</p>
           <ul class="tags"><li>MCP</li><li>Python</li><li>httpx</li><li>pytest</li><li>GitHub Actions</li></ul>
-          <p class="card-status is-public">Código abierto · GitHub</p>
+          <div class="card-foot">
+            <button type="button" class="card-toggle" aria-expanded="false" aria-controls="detail-bcra">Ver cómo funciona</button>
+            <a class="card-link" href="https://github.com/Vungyr/bcra-mcp" target="_blank" rel="noopener">Código en GitHub</a>
+          </div>
           <span class="card-year">2026</span>
         </article>
+        <div class="card-detail" id="detail-bcra" hidden>
+          <figure class="diagram">
+            <img class="diagram-dark" src="diagrams/bcra-mcp-dark.svg" width="960" height="560" loading="lazy"
+                 alt="Recorrido de una consulta. El usuario pregunta, Claude elige la tool, Claude Code la llama por MCP, bcra-mcp consulta la API del BCRA, calcula la variación y Claude responde.">
+            <img class="diagram-light" src="diagrams/bcra-mcp-light.svg" width="960" height="560" loading="lazy" alt="">
+          </figure>
+          <p class="detail-note">
+            El modelo elige la tool y sus parámetros, y Claude Code hace la llamada al servidor por MCP.
+            El servidor revisa su caché, consulta la API del BCRA si hace falta y calcula la variación.
+            El resultado vuelve por MCP con la fuente y el modelo redacta la respuesta.
+          </p>
+        </div>
 
-        <article class="card">
-          <h3><a href="#sys-whatsapp">Agente de atención al cliente por WhatsApp</a></h3>
+        <article class="card has-detail">
+          <h3>Agente de atención al cliente por WhatsApp</h3>
           <p>Atiende a los clientes de una empresa de alquiler de autos y les responde con datos reales,
              como el estado de su alquiler, llamando con tool calling al backend de reservas. Si el caso
              lo requiere, deriva la conversación a una persona del equipo.</p>
           <ul class="tags"><li>LangGraph</li><li>OpenAI</li><li>Tool calling</li><li>Redis</li><li>LangSmith</li><li>WhatsApp Business API</li></ul>
-          <p class="card-status">Laboral · código privado · ver cómo funciona</p>
+          <div class="card-foot">
+            <button type="button" class="card-toggle" aria-expanded="false" aria-controls="detail-whatsapp">Ver cómo funciona</button>
+            <span class="card-status">Laboral · código privado</span>
+          </div>
           <span class="card-year">2026</span>
         </article>
+        <div class="card-detail" id="detail-whatsapp" hidden>
+          <figure class="diagram">
+            <img class="diagram-dark" src="diagrams/agente-whatsapp-dark.svg" width="960" height="560" loading="lazy"
+                 alt="Recorrido de un mensaje. El cliente escribe por WhatsApp, el agente lee el historial en Redis, decide, consulta la API de reservas con tool calling o deriva a una persona del equipo, y responde por WhatsApp.">
+            <img class="diagram-light" src="diagrams/agente-whatsapp-light.svg" width="960" height="560" loading="lazy" alt="">
+          </figure>
+          <p class="detail-note">
+            El agente recupera de Redis el historial de la conversación y decide si responde directo,
+            consulta el backend de reservas con tool calling o deriva el caso a una persona del equipo.
+            Cada ejecución queda registrada en LangSmith.
+          </p>
+        </div>
 
         <article class="card">
           <h3>Entrevistador por voz en tiempo real</h3>
@@ -165,54 +194,9 @@
       </div>
     </section>
 
-    <!-- CÓMO FUNCIONAN -->
-    <section id="systems" class="section">
-      <h2 class="section-title"><i>03</i>Cómo funcionan</h2>
-      <p class="section-lede">
-        Recorrido animado de cada sistema, con un carril por cada parte que interviene. En los
-        trabajos con código privado, el diagrama ocupa el lugar del repositorio.
-      </p>
-
-      <article class="system" id="sys-bcra">
-        <header class="system-head">
-          <h3>Servidor MCP de datos del BCRA</h3>
-          <p class="system-meta">Proyecto personal · 2026 · <a href="https://github.com/Vungyr/bcra-mcp" target="_blank" rel="noopener">código en GitHub</a></p>
-        </header>
-        <figure class="diagram">
-          <img class="diagram-dark" src="diagrams/bcra-mcp-dark.svg" width="960" height="560" loading="lazy"
-               alt="Recorrido de una consulta. El usuario pregunta, Claude elige la tool, Claude Code la llama por MCP, bcra-mcp consulta la API del BCRA, calcula la variación y Claude responde.">
-          <img class="diagram-light" src="diagrams/bcra-mcp-light.svg" width="960" height="560" loading="lazy" alt="">
-        </figure>
-        <p class="system-note">
-          El modelo elige la tool y sus parámetros, y Claude Code hace la llamada al servidor por MCP.
-          El servidor revisa su caché, consulta la API del BCRA si hace falta y calcula la variación.
-          El resultado vuelve por MCP con la fuente y el modelo redacta la respuesta.
-        </p>
-        <ul class="tags"><li>MCP</li><li>Python</li><li>httpx</li><li>pytest</li><li>GitHub Actions</li></ul>
-      </article>
-
-      <article class="system" id="sys-whatsapp">
-        <header class="system-head">
-          <h3>Agente de atención al cliente por WhatsApp</h3>
-          <p class="system-meta">Empresa de alquiler de autos · 2026 · código privado</p>
-        </header>
-        <figure class="diagram">
-          <img class="diagram-dark" src="diagrams/agente-whatsapp-dark.svg" width="960" height="560" loading="lazy"
-               alt="Recorrido de un mensaje. El cliente escribe por WhatsApp, el agente lee el historial en Redis, decide, consulta la API de reservas con tool calling o deriva a una persona del equipo, y responde por WhatsApp.">
-          <img class="diagram-light" src="diagrams/agente-whatsapp-light.svg" width="960" height="560" loading="lazy" alt="">
-        </figure>
-        <p class="system-note">
-          El agente recupera de Redis el historial de la conversación y decide si responde directo,
-          consulta el backend de reservas con tool calling o deriva el caso a una persona del equipo.
-          Cada ejecución queda registrada en LangSmith.
-        </p>
-        <ul class="tags"><li>LangGraph</li><li>OpenAI</li><li>Tool calling</li><li>Redis</li><li>LangSmith</li><li>WhatsApp Business API</li></ul>
-      </article>
-    </section>
-
     <!-- EXPERIENCIA -->
     <section id="experience" class="section">
-      <h2 class="section-title"><i>04</i>Experiencia</h2>
+      <h2 class="section-title"><i>03</i>Experiencia</h2>
 
       <ol class="timeline">
 
@@ -279,7 +263,7 @@
 
     <!-- STACK -->
     <section id="stack" class="section">
-      <h2 class="section-title"><i>05</i>Stack</h2>
+      <h2 class="section-title"><i>04</i>Stack</h2>
 
       <div class="odds">
         <div>
@@ -314,7 +298,7 @@
 
     <!-- CONTACTO -->
     <section id="contact" class="section">
-      <h2 class="section-title"><i>06</i>Contacto</h2>
+      <h2 class="section-title"><i>05</i>Contacto</h2>
       <p class="section-lede">
         Busco un puesto remoto como AI Engineer o backend. Si tienes un proyecto con agentes, voz o
         integraciones, escríbeme.

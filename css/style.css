@@ -718,18 +718,38 @@ html[data-theme="light"] {
 /* Espacio al final para que las ultimas secciones (Stack) puedan llegar arriba al navegar */
 #contact { min-height: 70vh; }
 
-/* ---------- diagramas animados (Archify) ---------- */
-#systems .system + .system { margin-top: 1.5rem; }
-.diagram {
-  margin: 0;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
+/* ---------- detalle desplegable de proyectos (diagramas de Archify) ---------- */
+#project-grid { grid-auto-flow: row dense; }
+.card.has-detail { cursor: pointer; }
+.card.is-open { border-color: var(--accent); }
+.card-foot { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; margin-top: auto; }
+.card-toggle {
+  font: inherit; font-family: var(--mono); font-size: .72rem;
+  color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer;
 }
+.card-toggle::after { content: " ↓"; display: inline-block; transition: transform .2s var(--ease); }
+.card-toggle[aria-expanded="true"]::after { transform: rotate(180deg); }
+.card-toggle:focus-visible, .card-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.card-link { position: relative; z-index: 1; font-family: var(--mono); font-size: .72rem; }
+.card-foot .card-status { margin: 0; }
+
+.card-detail {
+  grid-column: 1 / -1;
+  background: var(--bg-card);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex; flex-direction: column; gap: .9rem;
+}
+.card-detail:not([hidden]) { animation: detail-in .28s var(--ease); }
+
+.card-detail[hidden] { display: none; }
+@keyframes detail-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card-detail:not([hidden]) { animation: none; } }
+
+.diagram { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .diagram img { display: block; width: 100%; height: auto; }
 .diagram-light { display: none !important; }
 html[data-theme="light"] .diagram-light { display: block !important; }
 html[data-theme="light"] .diagram-dark { display: none !important; }
-.system-note { margin: 0; font-size: .875rem; color: var(--fg-dim); }
-.system-meta a { white-space: nowrap; }
-.card-status.is-public { color: var(--accent) !important; }
+.detail-note { margin: 0; font-size: .875rem; color: var(--fg-dim); }

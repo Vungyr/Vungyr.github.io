@@ -148,27 +148,28 @@
         </div>
 
         <article class="card has-detail">
-          <h3>Agente de atención al cliente por WhatsApp</h3>
-          <p>Atiende a los clientes de una empresa de alquiler de autos y les responde con datos reales,
-             como el estado de su alquiler, llamando con tool calling al backend de reservas. Si el caso
-             lo requiere, deriva la conversación a una persona del equipo.</p>
-          <ul class="tags"><li>LangGraph</li><li>OpenAI</li><li>Tool calling</li><li>Redis</li><li>LangSmith</li><li>WhatsApp Business API</li></ul>
+          <h3>Agente de atención al cliente</h3>
+          <p>Atiende a los clientes de una empresa ficticia de alquiler de autos con los datos de su
+             sistema de reservas. Puede cambiar la fecha de devolución, pero solo después de que el
+             cliente ve el precio y lo confirma. Se mide con 22 evals contra el modelo real.</p>
+          <ul class="tags"><li>LangGraph</li><li>Tool calling</li><li>FastAPI</li><li>Redis</li><li>Evals</li><li>Docker</li></ul>
           <div class="card-foot">
-            <button type="button" class="card-toggle" aria-expanded="false" aria-controls="detail-whatsapp">Ver cómo funciona</button>
-            <span class="card-status">Código privado</span>
+            <button type="button" class="card-toggle" aria-expanded="false" aria-controls="detail-agente">Ver cómo funciona</button>
+            <a class="card-link" href="https://github.com/Vungyr/agente-atencion-clientes" target="_blank" rel="noopener">Código en GitHub</a>
           </div>
           <span class="card-year">2026</span>
         </article>
-        <div class="card-detail" id="detail-whatsapp" hidden>
+        <div class="card-detail" id="detail-agente" hidden>
           <figure class="diagram">
-            <img class="diagram-dark" src="diagrams/agente-whatsapp-dark.svg" width="960" height="560" loading="lazy"
-                 alt="Recorrido de un mensaje. El cliente escribe por WhatsApp, el agente lee el historial en Redis, decide, consulta la API de reservas con tool calling o deriva a una persona del equipo, y responde por WhatsApp.">
-            <img class="diagram-light" src="diagrams/agente-whatsapp-light.svg" width="960" height="560" loading="lazy" alt="">
+            <img class="diagram-dark" src="diagrams/agente-atencion-clientes-dark.svg" width="1007" height="652" loading="lazy"
+                 alt="Recorrido de un mensaje. La persona escribe en la consola web, pasa por la sesión, el límite de mensajes y el enmascarado de datos, el grafo de LangGraph consulta al modelo, las herramientas llaman a la API de reservas que valida las reglas, y la respuesta vuelve con el registro de pasos.">
+            <img class="diagram-light" src="diagrams/agente-atencion-clientes-light.svg" width="1007" height="652" loading="lazy" alt="">
           </figure>
           <p class="detail-note">
-            El agente recupera de Redis el historial de la conversación y decide si responde directo,
-            consulta el backend de reservas con tool calling o deriva el caso a una persona del equipo.
-            Cada ejecución queda registrada en LangSmith.
+            Cada mensaje pasa por la sesión, el límite de mensajes por minuto y el enmascarado de
+            tarjetas y documentos antes de llegar al modelo. El grafo de LangGraph guarda la conversación
+            en Redis y el modelo elige las herramientas, que consultan la API de reservas. La API valida
+            cada regla, así que un error del modelo no alcanza para aplicar un cambio indebido.
           </p>
         </div>
 

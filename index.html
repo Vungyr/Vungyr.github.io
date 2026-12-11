@@ -173,22 +173,40 @@
           </p>
         </div>
 
+        <article class="card has-detail">
+          <h3>Asistente de compras</h3>
+          <p>Atiende a los clientes de una tienda ficticia de tecnología y electrodomésticos. Busca
+             entre 198 productos con las condiciones que pide el cliente, responde sobre fichas y
+             políticas citando la fuente y gestiona devoluciones que aprueba una persona. La búsqueda
+             se mide con 140 consultas y el asistente con evals contra el modelo real.</p>
+          <ul class="tags"><li>LangGraph</li><li>RAG</li><li>pgvector</li><li>PostgreSQL</li><li>FastAPI</li><li>Evals</li><li>Langfuse</li><li>Docker</li></ul>
+          <div class="card-foot">
+            <button type="button" class="card-toggle" aria-expanded="false" aria-controls="detail-compras">Ver cómo funciona</button>
+            <a class="card-link" href="https://github.com/Vungyr/asistente-compras" target="_blank" rel="noopener">Código en GitHub</a>
+          </div>
+          <span class="card-year">2026</span>
+        </article>
+        <div class="card-detail" id="detail-compras" hidden>
+          <figure class="diagram">
+            <img class="diagram-dark" src="diagrams/asistente-compras-dark.svg" width="987" height="660" loading="lazy"
+                 alt="Recorrido de un mensaje. El cliente escribe en el chat, pasa por la sesión, el límite de mensajes y el tapado de tarjetas, el grafo de LangGraph consulta al modelo, las herramientas usan la búsqueda híbrida y las reglas de la tienda sobre PostgreSQL, y la respuesta vuelve con el registro de pasos.">
+            <img class="diagram-light" src="diagrams/asistente-compras-light.svg" width="987" height="660" loading="lazy" alt="">
+          </figure>
+          <p class="detail-note">
+            Dos asistentes en un grafo de LangGraph, uno de ventas y otro de postventa, se pasan la
+            conversación sin que el cliente lo note. La búsqueda combina texto, trigramas y vectores
+            en PostgreSQL, con las condiciones del cliente como filtros, y un reordenador elige los
+            fragmentos de fichas y políticas que recibe el modelo. Precios, stock, plazos y montos
+            los calcula el código, y una devolución solo cambia de estado desde el panel del operador.
+          </p>
+        </div>
+
         <article class="card">
           <h3>Entrevistador por voz en tiempo real</h3>
           <p>Conduce una entrevista hablada de principio a fin. Transcribe en vivo, genera repreguntas
              según lo que dice el candidato y un LLM-judge separado puntúa cada respuesta con una
              rúbrica, con los resultados en un dashboard.</p>
           <ul class="tags"><li>Pipecat</li><li>Deepgram</li><li>ElevenLabs</li><li>WebRTC</li><li>OpenAI</li><li>FastAPI</li></ul>
-          <p class="card-status">Programa de Anyone AI, código no publicado</p>
-          <span class="card-year">2025</span>
-        </article>
-
-        <article class="card">
-          <h3>Asistente de compras con agentes</h3>
-          <p>Agente conversacional para e-commerce que busca en el catálogo con búsqueda semántica,
-             recomienda productos y maneja el carrito. Cuando no puede resolver un caso, deriva la
-             conversación a una persona con el contexto resumido.</p>
-          <ul class="tags"><li>LangGraph</li><li>LangChain</li><li>RAG</li><li>ChromaDB</li><li>Hugging Face</li></ul>
           <p class="card-status">Programa de Anyone AI, código no publicado</p>
           <span class="card-year">2025</span>
         </article>

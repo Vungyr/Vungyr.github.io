@@ -117,7 +117,8 @@
       <h2 class="section-title"><i>02</i>Proyectos de IA</h2>
       <p class="section-lede">
         Agentes, voz, RAG y servidores MCP. Los proyectos con código público tienen enlace al
-        repositorio, y en los que tienen diagrama se puede ver cómo funcionan por dentro.
+        repositorio, y en los que tienen diagrama se puede ver cómo funcionan por dentro. Los números
+        de cada tarjeta salen de las evaluaciones que están en el repositorio.
       </p>
 
       <div class="grid" id="project-grid">
@@ -151,7 +152,11 @@
           <h3>Agente de atención al cliente</h3>
           <p>Atiende a los clientes de una empresa ficticia de alquiler de autos con los datos de su
              sistema de reservas. Puede cambiar la fecha de devolución, pero solo después de que el
-             cliente ve el precio y lo confirma. Se mide con 22 evals contra el modelo real.</p>
+             cliente ve el precio y lo confirma.</p>
+          <ul class="card-metrics" aria-label="Resultados de la última evaluación con el modelo real">
+            <li><b>22 de 22</b><span>conversaciones de prueba aprobadas</span></li>
+            <li><b>2,9 s</b><span>mediana por mensaje</span></li>
+          </ul>
           <ul class="tags"><li>LangGraph</li><li>Tool calling</li><li>FastAPI</li><li>Redis</li><li>Evals</li><li>Docker</li></ul>
           <div class="card-foot">
             <button type="button" class="card-toggle" aria-expanded="false" aria-controls="detail-agente">Ver cómo funciona</button>
@@ -171,14 +176,26 @@
             en Redis y el modelo elige las herramientas, que consultan la API de reservas. La API valida
             cada regla, así que un error del modelo no alcanza para aplicar un cambio indebido.
           </p>
+          <figure class="diagram demo">
+            <img src="demos/agente-atencion-clientes.gif" width="960" height="640" loading="lazy"
+                 alt="Un cliente pide devolver el auto dos días más tarde. El agente muestra el nuevo total y el saldo, y aplica el cambio cuando el cliente confirma.">
+          </figure>
+          <p class="detail-links">
+            <a class="card-link" href="https://github.com/Vungyr/agente-atencion-clientes/blob/main/02-DOCS/decisiones.md" target="_blank" rel="noopener">Decisiones de diseño</a>
+            <a class="card-link" href="https://github.com/Vungyr/agente-atencion-clientes/blob/main/evals/resultados/ultima.md" target="_blank" rel="noopener">Resultados de las evals</a>
+          </p>
         </div>
 
         <article class="card has-detail">
           <h3>Asistente de compras</h3>
           <p>Atiende a los clientes de una tienda ficticia de tecnología y electrodomésticos. Busca
              entre 198 productos con las condiciones que pide el cliente, responde sobre fichas y
-             políticas citando la fuente y gestiona devoluciones que aprueba una persona. La búsqueda
-             se mide con 140 consultas y el asistente con evals contra el modelo real.</p>
+             políticas citando la fuente y gestiona devoluciones que aprueba una persona.</p>
+          <ul class="card-metrics" aria-label="Resultados de las evaluaciones">
+            <li><b>MRR 0,94</b><span>búsqueda en 140 consultas, contra 0,80 con solo texto</span></li>
+            <li><b>28 de 30</b><span>conversaciones de prueba aprobadas</span></li>
+            <li><b>USD 0,0006</b><span>por conversación, antes 0,0017 sin caché de instrucciones</span></li>
+          </ul>
           <ul class="tags"><li>LangGraph</li><li>RAG</li><li>pgvector</li><li>PostgreSQL</li><li>FastAPI</li><li>Evals</li><li>Langfuse</li><li>Docker</li></ul>
           <div class="card-foot">
             <button type="button" class="card-toggle" aria-expanded="false" aria-controls="detail-compras">Ver cómo funciona</button>
@@ -198,6 +215,14 @@
             en PostgreSQL, con las condiciones del cliente como filtros, y un reordenador elige los
             fragmentos de fichas y políticas que recibe el modelo. Precios, stock, plazos y montos
             los calcula el código, y una devolución solo cambia de estado desde el panel del operador.
+          </p>
+          <figure class="diagram demo">
+            <img src="demos/asistente-compras.gif" width="1531" height="784" loading="lazy"
+                 alt="Un cliente pide una heladera con tres condiciones y agrega una al carrito. La consola muestra qué encontró cada búsqueda, las herramientas usadas y el tiempo y el costo de cada mensaje.">
+          </figure>
+          <p class="detail-links">
+            <a class="card-link" href="https://github.com/Vungyr/asistente-compras/blob/main/02-DOCS/wiki/sdd/decisions.md" target="_blank" rel="noopener">Decisiones de diseño</a>
+            <a class="card-link" href="https://github.com/Vungyr/asistente-compras#evaluaciones-con-el-modelo-real" target="_blank" rel="noopener">Resultados de las evals</a>
           </p>
         </div>
 

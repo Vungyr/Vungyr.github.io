@@ -63,6 +63,21 @@ html[data-theme="light"] .diagram-light { display: block !important; }
 html[data-theme="light"] .diagram-dark { display: none !important; }
 .detail-note { margin: 0; font-size: .875rem; color: var(--fg-dim); }
 
+/* ---------- resultados medidos ---------- */
+.card-metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(7.25rem, 1fr));
+  gap: .7rem 1rem;
+  margin: .15rem 0 .2rem; padding: .75rem 0 0;
+  border-top: 1px solid var(--line-soft);
+  list-style: none;
+}
+.card-metrics li { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.card-metrics b { font: 700 1rem/1.2 var(--sans); color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.card-metrics span { font-size: .74rem; line-height: 1.35; color: var(--fg-faint); }
+
+/* ---------- demo y enlaces del panel ---------- */
+.detail-links { margin: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+
 @media (prefers-reduced-motion: reduce) {
   .card-toggle, .card-link { transition: none; }
   .card-detail:not([hidden]) { animation: none; }

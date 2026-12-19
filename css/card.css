@@ -75,6 +75,9 @@ html[data-theme="light"] .diagram-dark { display: none !important; }
 .card-metrics b { font: 700 1rem/1.2 var(--sans); color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .card-metrics span { font-size: .74rem; line-height: 1.35; color: var(--fg-faint); }
 
+.card-links { display: inline-flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+.card p code { font: .82em/1 var(--mono); color: var(--fg); padding: .12em .38em; border: 1px solid var(--line); border-radius: 5px; white-space: nowrap; }
+
 /* ---------- demo y enlaces del panel ---------- */
 .detail-links { margin: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
 
